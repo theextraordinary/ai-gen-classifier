@@ -184,7 +184,97 @@ def perturbation_stability(img):
 
     return diff
 
+# New features
+
+def gradient_to_noise_ratio(img):
+    grad = gradient_score(img)
+    noise = noise_intensity_score(img)
+    return grad / (noise + 1e-8)
+
+def wavelet_to_gradient_ratio(img):
+    wav = wavelet_score(img)
+    grad = gradient_score(img)
+    return wav / (grad + 1e-8)
+
+def entropy_to_variance_ratio(img):
+    ent = multiscale_entropy(img)
+    var = patch_stat_variance(img)
+    return ent / (var + 1e-8)
+
+def spectral_to_periodic_ratio(img):
+    spec = spectral_regularization(img)
+    per = periodic_peak_strength(img)
+    return spec / (per + 1e-8)
+
+def hessian_to_gradient_ratio(img):
+    hess = hessian_score(img)
+    grad = gradient_score(img)
+    return hess / (grad + 1e-8)
+
+def patch_corr_to_periodicity(img):
+    corr = color_corr_score(img)  # reusing for vertical correlation
+    per = patch_periodicity(img)
+    return corr / (per + 1e-8)
+
+def noise_residual_to_intensity_ratio(img):
+    res = noise_residual_score(img)
+    intens = noise_intensity_score(img)
+    return res / (intens + 1e-8)
+
+def diffusion_to_prnu_ratio(img):
+    diff = diffusion_reconstruction_error(img)
+    prnu = prnu_score(img)
+    return diff / (prnu + 1e-8)
+
+def gradient_entropy_to_score_ratio(img):
+    ent = gradient_entropy(img)
+    score = gradient_score(img)
+    return ent / (score + 1e-8)
+
+def wavelet_to_spectral_ratio(img):
+    wav = wavelet_score(img)
+    spec = spectral_regularization(img)
+    return wav / (spec + 1e-8)
+
 def compute_feature_vector(img):
+
+    X = [
+
+    gradient_score(img),
+    frequency_slope(img),
+    periodic_peak_strength(img),
+    cfa_score(img),
+    sensor_noise_score(img),
+    prnu_score(img),
+    jpeg_score(img),
+    patch_periodicity(img),
+    noise_residual_score(img),
+    noise_intensity_score(img),
+    color_corr_score(img),
+    wavelet_score(img),
+    multiscale_entropy(img),
+    patch_stat_variance(img),
+    spectral_regularization(img),
+    diffusion_reconstruction_error(img),
+    hessian_score(img),
+    gradient_entropy(img),
+    patch_dimensionality(img),
+    perturbation_stability(img),
+    # New ratio features
+    gradient_to_noise_ratio(img),
+    wavelet_to_gradient_ratio(img),
+    entropy_to_variance_ratio(img),
+    spectral_to_periodic_ratio(img),
+    hessian_to_gradient_ratio(img),
+    patch_corr_to_periodicity(img),
+    noise_residual_to_intensity_ratio(img),
+    diffusion_to_prnu_ratio(img),
+    gradient_entropy_to_score_ratio(img),
+    wavelet_to_spectral_ratio(img)
+
+    ]
+
+    return np.nan_to_num(np.array(X), nan=0.0, posinf=0.0, neginf=0.0)
 
     X = [
 

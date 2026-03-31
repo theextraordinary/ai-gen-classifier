@@ -98,7 +98,17 @@ def build_dataset_from_parquet(parquet_folder, save_csv=True, max_samples=None):
         "hessian_score",
         "gradient_entropy",
         "patch_dimensionality",
-        "perturbation_stability"
+        "perturbation_stability",
+        "gradient_to_noise_ratio",
+        "wavelet_to_gradient_ratio",
+        "entropy_to_variance_ratio",
+        "spectral_to_periodic_ratio",
+        "hessian_to_gradient_ratio",
+        "patch_corr_to_periodicity",
+        "noise_residual_to_intensity_ratio",
+        "diffusion_to_prnu_ratio",
+        "gradient_entropy_to_score_ratio",
+        "wavelet_to_spectral_ratio"
 
     ]
 
