@@ -1,0 +1,11 @@
+﻿csv_path: dataset_features.csv
+label_column: label
+drop_columns: []
+seed: 42
+test_size: 0.2
+val_size: 0.1
+hidden_layers:
+  - 128
+  - 64
+max_iter: 300
+output_dir: artifacts/mlp/baseline
